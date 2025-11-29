@@ -1,0 +1,308 @@
+/* basic reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body,#root { height: 100%; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:#1b1b1b; }
+
+/* ensure no default body margin */
+html, body { height: 100%; margin: 0; }
+
+/* make the app root a column flex container so footer can be pushed to the bottom */
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* let the main content grow and take available space */
+main {
+  flex: 1 0 auto;
+}
+
+/* push footer to the end when space is available */
+.site-footer {
+  margin-top: auto;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* header */
+.site-header { background: #fff; border-bottom: 1px solid #eee; position: sticky; top: 0; z-index: 20; }
+.header-inner { display:flex; align-items:center; justify-content:space-between; height:72px; gap:16px; }
+.logo { font-weight:700; color:#2b6df6; }
+.logo-img { height:36px; object-fit:contain; }
+
+/* nav */
+.nav { display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+.nav-link { color:#333; text-decoration:none; font-size:15px; padding:8px 10px; border-radius:8px; }
+.nav-link.active { background: rgba(43,109,246,0.12); color:#2b6df6; font-weight:600; }
+
+/* hero */
+.hero { background: linear-gradient(135deg,#3752f1 0%, #6fa8ff 100%); color:#fff; padding:56px 0; }
+.hero-inner { display:flex; gap:40px; align-items:center; justify-content:space-between; }
+.hero-left { flex:1; max-width:640px; }
+.hero-left h1 { font-size:56px; margin-bottom:8px; }
+.sub { font-size:20px; margin-bottom:16px; font-weight:600; }
+.lead { opacity:0.95; margin-bottom:20px; max-width:540px; }
+.actions { display:flex; gap:12px; }
+.btn.primary { background:#0b61ff; color:#fff; border-radius:10px; padding:12px 18px; text-decoration: none;}
+.btn.outline { border:1px solid rgba(255,255,255,0.6); color:#fff; border-radius:10px; padding:10px 16px; background:transparent; text-decoration: none; }
+
+/* hero right stats */
+.hero-right { width:320px; display:flex; flex-direction:column; gap:14px; }
+.stat-card { background:#fff; color:#111; padding:18px; border-radius:10px; box-shadow:0 6px 18px rgba(11,97,255,0.08); }
+.stat-number { font-weight:700; font-size:20px; }
+.stat-label { font-size:13px; color:#666; }
+
+/* metrics row */
+.metrics { display:flex; gap:18px; margin:30px auto; justify-content:space-between; }
+.metric { background:#fff; padding:22px; border-radius:8px; width:23%; text-align:center; box-shadow:0 8px 20px rgba(0,0,0,0.04); font-weight:700; }
+.metric-label { font-weight:500; color:#666; font-size:13px; margin-top:8px; }
+
+/* features */
+.features { display:flex; gap:18px; margin:40px auto 80px; }
+.feature-card { background:#f7f9fb; padding:22px; border-radius:10px; flex:1; text-align:center; }
+.feature-title { font-weight:700; margin-bottom:10px; }
+
+/* footer */
+.site-footer { background: linear-gradient(180deg,#eef6ff,#f5f9ff); padding:34px 0 18px; border-top:1px solid #e6eefc; }
+.footer-inner { display:flex; gap:30px; align-items:flex-start; }
+.col { flex:1; }
+.col.about .small { font-size:14px; }
+.col.links ul { list-style:none; margin-top:6px; color:#333; }
+.col.contact { color:#333; }
+.copyright { text-align:center; margin-top:22px; color:#6b7280; font-size:13px; }
+.footerlinks{text-decoration: none; color:#333;}
+
+/* auth (login / admin) layout */
+.auth-page { display:flex; gap:32px; align-items:center; justify-content:center; padding:48px 0; }
+.auth-card { background: linear-gradient(135deg, #08102a 0%, #0b1730 100%); color:#fff; padding:36px; border-radius:12px; width:520px; box-shadow:0 10px 30px rgba(11,97,255,0.12); }
+.auth-title { font-size:28px; margin-bottom:18px; }
+.auth-form { display:flex; flex-direction:column; gap:12px; }
+.auth-form label { font-size:13px; color:#cbd5e1; display:flex; flex-direction:column; gap:8px; }
+.auth-form input, .auth-form select { padding:10px 12px; border-radius:8px; border:1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02); color:#fff; }
+.auth-form .btn.primary { margin-top:6px; }
+
+/* side panel */
+.auth-side { max-width:360px; color:#cbd5e1; background: linear-gradient(135deg,#0c2a6f, #1b4bd8); padding:26px; border-radius:12px; text-align:left; }
+.auth-side h3 { color:#fff; margin-bottom:8px; }
+
+/* small switch for login / signup */
+.auth-switch { display:flex; gap:8px; }
+.switch-btn {
+  padding:8px 12px; border-radius:8px; background:transparent; border:1px solid rgba(255,255,255,0.06); color:#cfe0ff; cursor:pointer;
+}
+.switch-btn.active { background: rgba(255,255,255,0.04); color:#fff; border-color: rgba(255,255,255,0.12); font-weight:600; }
+
+/* floating toggle button */
+.floating-toggle {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background: linear-gradient(180deg,#2b6df6,#0b4bff);
+  color:#fff;
+  border:none;
+  box-shadow: 0 8px 20px rgba(11,97,255,0.25);
+  cursor:pointer;
+  font-size:20px;
+  z-index:60;
+}
+
+/* Create page form styles */
+.create-page h1 { font-size:28px; margin-bottom:12px; }
+.create-page { padding: 28px 0; }
+
+.card {
+  background: #fff;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(15,23,42,0.04);
+  margin-bottom: 18px;
+}
+
+.card h3 { margin: 0 0 12px 0; }
+
+.row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.col2 { 
+  flex: 1; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 6px;
+  min-width: 0; /* prevents overflow when inputs are 100% */
+}
+
+/* labels and field spacing */
+.card label,
+.card .field-label {
+  display: block;
+  font-size: 13px;
+  color: #374151;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+/* inputs, selects, textarea - consistent sizing */
+.card input,
+.card textarea,
+.card select,
+.card .file-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6e9ef;
+  background: #fff;
+  outline: none;
+  font-size: 14px;
+  color: #111827;
+  height: 44px;
+}
+
+/* textarea should grow */
+.card textarea { 
+  height: auto;
+  min-height: 120px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  resize: vertical;
+}
+
+/* file input: make it consistent and not tiny */
+.card input[type="file"] {
+  height: auto;
+  padding: 8px 10px;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+/* previews */
+.preview-image { max-width: 320px; margin-top: 10px; border-radius: 8px; box-shadow: 0 6px 16px rgba(2,6,23,0.06); }
+.preview-thumb { width: 88px; height: 60px; object-fit: cover; border-radius: 6px; border: 1px solid #eef2f7; }
+
+/* ID preview */
+.id-preview { margin-top: 8px; color: #065f46; font-weight: 600; }
+
+/* buttons area - align actions to the right on wide screens */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+/* buttons - consistent height */
+.btn { padding: 10px 16px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; height: 44px; display: inline-flex; align-items: center; }
+.btn.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+.btn.outline { background: transparent; border: 1px solid #c7d2fe; color: #2563eb; }
+
+/* focus states */
+.card input:focus, .card textarea:focus, .card select:focus {
+  border-color: #2563eb;
+  box-shadow: 0 4px 14px rgba(37,99,235,0.08);
+}
+
+/* small helper spacing for label/input blocks (for markup that uses label then input) */
+.field-block { display: flex; flex-direction: column; gap: 8px; }
+
+/* Discover / campaign list styles */
+.campaign-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.campaign-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(15,23,42,0.04);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+  height: 100%;
+}
+
+.campaign-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(15,23,42,0.08);
+}
+
+.card-media {
+  width: 100%;
+  height: 150px;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.no-cover { color: #9ca3af; font-size: 13px; }
+
+.card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+
+.card-title { margin: 0; font-size: 16px; color: #111827; }
+.card-tagline { color: #6b7280; font-size: 13px; }
+.card-meta { margin-top: auto; color: #374151; font-size: 13px; opacity: 0.9; }
+
+/* Dashboard */
+.dashboard .tabs { }
+.tab { padding: 8px 12px; border-radius: 8px; border: 1px solid transparent; background: transparent; cursor: pointer; color: #1f2937; }
+.tab.active { background: #eef2ff; border-color: #c7ddff; font-weight: 600; }
+
+.projects-list .status-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: #f3f4f6;
+  text-transform: capitalize;
+  font-size: 12px;
+  color: #111827;
+}
+
+/* reuse card style already present, ensure input/select height consistent in dashboard */
+.dashboard input, .dashboard select, .dashboard textarea {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6e9ef;
+  height: 44px;
+}
+
+/* responsive adjustments */
+@media (max-width: 720px) {
+  .card-media { height: 140px; }
+  .campaign-list { gap: 12px; }
+}
+@media (max-width: 900px) {
+  .row { flex-direction: column; }
+  .card { padding: 18px; }
+  .form-actions { justify-content: stretch; flex-direction: column-reverse; gap: 10px; }
+  .btn { width: 100%; justify-content: center; }
+  .preview-image { max-width: 100%; }
+  .create-page { padding: 18px 14px; }
+}
+@media (max-width:700px){
+  .header-inner { padding: 10px 0; }
+  .nav { gap:10px; }
+  .nav-link { font-size:14px; padding:6px 8px; }
+  .hero-left h1 { font-size:36px; }
+  .hero-left .lead { max-width:100%; }
+  .hero-right { flex-direction:row; gap:10px; width:100%; justify-content:center; }
+  .metric { width:100%; }
+  .features { flex-direction:column; }
+  .container { padding: 0 14px; }
+}
+
+.site-main {
+  min-height: unset;
+  /* ensure normal document flow; remove extra bottom spacing */
+}
